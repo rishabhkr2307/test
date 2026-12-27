@@ -268,7 +268,7 @@ app.post('/join-room', authtoken, async(req,res)=>{
     }
 })
 
-const server=http.createServer(app);
+const server=http.createServer(express().use('/api', app).use(app));
 
 wsApi=setupWebSocket(server);
 
