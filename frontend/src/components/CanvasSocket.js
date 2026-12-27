@@ -8,9 +8,11 @@ export function CanvasSocket(roomId, onMessage, viewToken) {
     useEffect(() => {
         if (!roomId) return;
 
-        const socketUrl = viewToken 
-            ? `ws://localhost:8080?roomId=${roomId}&view=${encodeURIComponent(viewToken)}`
-            : `ws://localhost:8080?roomId=${roomId}`;
+        
+        const socketUrl = new URL('/api/ws', window.location.origin);
+        socketUrl.protocol = socketUrl.protocol === 'https:' ? 'wss:' : 'ws:';
+        socketUrl.searchParams.set('roomId', roomId);
+        if (viewToken) socketUrl.searchParams.set('view', viewToken);
 
         // Create the socket instance
         const socket = new WebSocket(socketUrl);
